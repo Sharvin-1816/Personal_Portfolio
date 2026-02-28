@@ -41,8 +41,8 @@ import pillow_heif
 pillow_heif.register_heif_opener()
 
 # Input and output folders
-input_folder = r"C:\Users\Admin\Desktop\post\Munnar"
-output_folder = r"C:\Users\Admin\Desktop\post\New folder"
+input_folder = r"C:\Portfolio\Final\New folder"
+output_folder = r"C:\Portfolio\Final\New folder (2)"
 
 # Create output folder if it doesn't exist
 os.makedirs(output_folder, exist_ok=True)

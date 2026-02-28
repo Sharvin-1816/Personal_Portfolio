@@ -1150,6 +1150,13 @@
         }
         
         /* Category View */
+
+        .gallery-categories-view .btn-text-back {
+            position: absolute;
+            top: 2rem;
+            left: 2rem;
+        }
+
         .gallery-categories-view {
             text-align: center;
         }
@@ -1224,26 +1231,32 @@
 
         .masonry-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            grid-template-columns: repeat(3, 1fr);  /* EXACTLY 3 per row */
             gap: 2rem;
         }
+
+
         .masonry-item {
-            break-inside: avoid;
-            margin-bottom: 2rem;
-            position: relative; /* For caption */
+    width: 100%;
+            aspect-ratio: 4 / 3;   /* same height for every image */
             overflow: hidden;
+            border-radius: 8px;
+            position: relative;
         }
+
         .masonry-item img {
             width: 100%;
-            border-radius: 2px;
+            height: 100%;
+            object-fit: cover;     /* clean crop */
             filter: grayscale(100%);
-            transition: all 0.5s;
-            display: block;
+            transition: all 0.4s ease;
         }
+
         .masonry-item:hover img {
             filter: grayscale(0%);
-            transform: scale(1.02);
+            transform: scale(1.05);
         }
+
         
         /* New Caption for Full Gallery items */
         .masonry-caption {
@@ -1266,8 +1279,33 @@
 
         /* Lightbox Modal */
         #image-viewer {
-            background: rgba(0,0,0,0.95);
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.96);
+            display: flex;
+            align-items: center;      /* vertical center */
+            justify-content: center;  /* horizontal center */
+            z-index: 200;
         }
+
+        #image-viewer .cert-modal-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+        }
+
+        #lightbox-img {
+            max-width: 90vw;
+            max-height: 85vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+        }
+
+
 
         /* Experience Detail Modal styles */
         .exp-modal-content {
@@ -2132,29 +2170,32 @@
 
     <!-- FULL GALLERY OVERLAY -->
     <div id="full-gallery" class="overlay-view">
-        <button class="close-btn" onclick="closeOverlay('full-gallery')" data-cursor="CLOSE">
+        <!-- <button class="close-btn" onclick="closeOverlay('full-gallery')" data-cursor="CLOSE">
             <i data-lucide="x"></i>
-        </button>
+        </button> -->
         <div class="full-gallery-content">
             
             <!-- View 1: Categories -->
             <div id="gallery-categories" class="gallery-categories-view">
+                <button class="btn-text-back" onclick="closeOverlay('full-gallery')" data-cursor="BACK" style="margin-bottom:2rem;">
+                    <i data-lucide="arrow-left"></i> Back to Main Page
+                </button>
                 <h1 class="gallery-header-lg">Archives</h1>
                 <div class="category-list">
+            
                     <div class="category-card" onclick="filterGallery('extracurriculars')" data-cursor="EXPLORE">
                         <h2>Extracurriculars</h2>
-                        <p>Kung Fu, Sports & Beyond</p>
+                        <p>Kung Fu, Sports & Activities</p>
                     </div>
+            
                     <div class="category-card" onclick="filterGallery('projects')" data-cursor="EXPLORE">
-                        <h2>Projects</h2>
-                        <p>Robotics, AI & Code</p>
+                        <h2>Projects & Hackathons</h2>
+                        <p>AI, Robotics & Code</p>
                     </div>
-                    <div class="category-card" onclick="filterGallery('lifestyle')" data-cursor="EXPLORE">
-                        <h2>Lifestyle</h2>
-                        <p>Travel, Team & Life</p>
-                    </div>
+            
                 </div>
             </div>
+            
 
             <!-- View 2: Grid -->
             <div id="gallery-grid-view" class="gallery-grid-view" style="display: none;">
@@ -2731,7 +2772,9 @@
             
             document.getElementById('project-detail').classList.add('active');
             document.getElementById('main-wrapper').style.opacity = '0';
+            window.scrollTo(0, 0);          // ensure viewport top
             document.body.style.overflow = 'hidden';
+
         }
 
         function openCert(id) {
@@ -2779,10 +2822,10 @@
             });
 
             const titles = {
-                'extracurriculars': 'Extracurriculars',
-                'projects': 'Projects & Lab',
-                'lifestyle': 'Lifestyle & Travel'
+                'extracurriculars': 'Extracurricular',
+                'projects': 'Projects & Hackathons'
             };
+
             document.getElementById('gallery-category-title').textContent = titles[category] || 'Archives';
         }
 
