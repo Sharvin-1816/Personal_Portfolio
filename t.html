@@ -329,13 +329,18 @@
 
         @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
 
-        .social-footer {
+        /* .social-footer {
             display: flex;
             gap: 1.5rem;
             font-size: 0.9rem;
             align-items: center;
-            /* Ensure it sits nicely within the padded container */
             margin-top: 1rem; 
+        } */
+
+        .social-footer {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
         }
 
         .social-icon-link {
@@ -350,6 +355,41 @@
             transition: all 0.3s;
             position: relative;
             background: rgba(255,255,255,0.01);
+        }
+
+        /* --- PROFILE AVATAR (Sidebar Lower Placement) --- */
+        .profile-avatar {
+            width: 120px;            /* Slightly larger to fill the sidebar space */
+            height: 120px;
+            border-radius: 24px;     /* Soft technical square shape */
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            background: var(--bg-panel);
+            margin-top: 2rem;        /* Pushes it down from the navigation */
+            margin-bottom: 2rem;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            display: block;
+            position: relative;
+        }
+
+        .profile-avatar img {   
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%) contrast(1.1);
+            transition: all 0.5s ease;
+        }
+
+        /* Interaction: Image clears up and border glows slightly */
+        .profile-avatar:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .profile-avatar:hover img {
+            filter: grayscale(0%) contrast(1);
+            transform: scale(1.05);
         }
         
         /* Transparent pseudo-element to increase hit area even further */
@@ -861,21 +901,43 @@
         }
 
         .btn-outline {
+            position: relative;
             display: inline-block;
-            padding: 1rem 2.5rem;
-            border: 1px solid var(--border-color);
-            color: var(--text-primary);
-            text-transform: uppercase;
-            font-size: 0.8rem;
+            padding: 1.2rem 3rem;
+
+            font-family: var(--font-body);
+            font-size: 0.85rem;
             letter-spacing: 2px;
-            transition: all 0.3s;
-            background: transparent;
+            text-transform: uppercase;
+
+            color: var(--text-primary);
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+
+            transition: all 0.4s ease;
+            overflow: hidden;
+        }
+
+        /* Soft glow line */
+        .btn-outline::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border: 1px solid rgba(255,255,255,0.3);
+            opacity: 0;
+            transition: opacity 0.4s ease;
         }
 
         .btn-outline:hover {
-            border-color: var(--text-primary);
-            background: var(--text-primary);
-            color: var(--bg-body);
+            background: rgba(255,255,255,0.08);
+            border-color: rgba(255,255,255,0.4);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(255,255,255,0.08);
+        }
+
+        .btn-outline:hover::before {
+            opacity: 1;
         }
 
         /* --- CONTACT SECTION --- */
@@ -1147,7 +1209,7 @@
             display: inline-block;
         }
 
-        .gallery-header-lg::after {
+        /* .gallery-header-lg::after {
             content: "";
             position: absolute;
             left: 50%;
@@ -1157,6 +1219,36 @@
             transform: translateX(-50%);
             background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
             opacity: 0.6;
+        } */
+
+        .gallery-header-lg::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: -14px;
+            width: 180px;
+            height: 1px;
+            transform: translateX(-50%);
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.8), transparent);
+            opacity: 0.8;
+        }
+
+        .full-gallery-content {
+            background: radial-gradient(
+                circle at center,
+                rgba(255,255,255,0.02),
+                transparent 70%
+            );
+        }
+
+        /* Extracurriculars warm glow */
+        .category-card:nth-child(1):hover {
+            box-shadow: 0 25px 80px rgba(255,180,120,0.08);
+        }
+
+        /* Projects cool glow */
+        .category-card:nth-child(2):hover {
+            box-shadow: 0 25px 80px rgba(120,180,255,0.08);
         }
 
         
@@ -1178,7 +1270,7 @@
             margin-top: 4rem;
         }
 
-        .category-card {
+        /* .category-card {
             background: rgba(255, 255, 255, 0.02);
             border: 1px solid rgba(255, 255, 255, 0.08);
             padding: 4rem 2.5rem;
@@ -1193,18 +1285,66 @@
             background: rgba(255, 255, 255, 0.04);
             transform: translateY(-6px) scale(1.01);
             box-shadow: 0 20px 60px rgba(255, 255, 255, 0.05);
+        } */
+
+        .category-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 4rem 2.5rem;
+            width: 360px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
         }
 
-        .category-card h2 {
-            font-size: 2.2rem;   /* back closer to original */
+        /* Soft inner glow layer */
+        .category-card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, rgba(255,255,255,0.08), transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            pointer-events: none;
+        }
+
+        .category-card:hover {
+            border-color: rgba(255, 255, 255, 0.35);
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 80px rgba(255, 255, 255, 0.08);
+        }
+
+        .category-card:hover::after {
+            opacity: 1;
+        }
+
+        /* .category-card h2 {
+            font-size: 2.2rem;   
             line-height: 1.15;
             letter-spacing: -0.5px;
+        } */
+
+        .category-card h2 {
+            font-size: 2.3rem;
+            line-height: 1.1;
+            letter-spacing: -0.5px;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
         }
 
 
-        .category-card p {
+        /* .category-card p {
             font-size: 0.9rem;
             color: var(--text-secondary);
+        } */
+
+        .category-card p {
+            font-size: 0.85rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            opacity: 0.7;
         }
         
         /* Grid View Hidden by default */
@@ -1564,6 +1704,11 @@
                     <a href="#contact" class="nav-link" data-cursor="NAVIGATE">Contact</a>
                 </nav>
 
+                <!-- Profile Image -->
+                <!-- <div class="profile-avatar">
+                    <img src="./shar.png" alt="Sharvin">
+                </div> -->
+
                 <div class="social-footer reveal-up">
                     <a href="mailto:sharvin.v.joshi@gmail.com" class="social-icon-link" aria-label="Email" title="sharvin.v.joshi@gmail.com" data-cursor="SEND_EMAIL">
                         <i data-lucide="mail"></i>
@@ -1577,6 +1722,7 @@
                     <a href="#" class="social-icon-link" aria-label="Resume" data-cursor="DOWNLOAD_CV">
                         <i data-lucide="file-text"></i>
                     </a>
+                    
                 </div>
             </aside>
 
@@ -1806,9 +1952,9 @@
                                 <div class="cert-icon">
                                     <i data-lucide="award" size="32"></i>
                                 </div>
-                                <h3 class="cert-title">Black Belt (Dan I) - Kung Fu</h3>
-                                <div class="cert-issuer">Martial Arts Fed</div>
-                                <div class="cert-year">2022</div>
+                                <h3 class="cert-title">Certificate of Appreciation</h3>
+                                <div class="cert-issuer">Hack4Change - Charcha</div>
+                                <div class="cert-year">2023</div>
                                 <div class="cert-hint">Click to view</div>
                             </div>
 
@@ -1817,9 +1963,9 @@
                                 <div class="cert-icon">
                                     <i data-lucide="database" size="32"></i>
                                 </div>
-                                <h3 class="cert-title">Deep Learning Specialization</h3>
-                                <div class="cert-issuer">DeepLearning.AI</div>
-                                <div class="cert-year">2024</div>
+                                <h3 class="cert-title">MERN Stack Workshop</h3>
+                                <div class="cert-issuer">TechnoVIT</div>
+                                <div class="cert-year">2023</div>
                                 <div class="cert-hint">Click to view</div>
                             </div>
 
@@ -1870,7 +2016,7 @@
                                         <h3 class="role-title">WebDev Co-Lead</h3>
                                         <span class="role-org">IEEE RAS</span>
                                     </div>
-                                    <span class="role-date">Jan '25 - Present</span>
+                                    <span class="role-date">Jan '25 - Feb '26</span>
                                 </div>
                                 <p class="role-desc">
                                     Spearheaded the design and development of rascasde.in, implementing optimized responsive 3D assets.
@@ -1884,7 +2030,7 @@
                                         <h3 class="role-title">Data Science Member</h3>
                                         <span class="role-org">Google Developer Groups</span>
                                     </div>
-                                    <span class="role-date">Nov '24 - Present</span>
+                                    <span class="role-date">Nov '24 - Dec '25</span>
                                 </div>
                                 <p class="role-desc">
                                     Collaborated on security systems and data analysis pipelines in strategic partnership with Heliverse.
@@ -1898,7 +2044,7 @@
                                         <h3 class="role-title">Management Member</h3>
                                         <span class="role-org">Marathi Literary Association (MLA-Swarajya)</span>
                                     </div>
-                                    <span class="role-date">2023 – 2024</span>
+                                    <span class="role-date">AUG '23 – NOV '23</span>
                                 </div>
 
                                 <p class="role-desc">
@@ -2370,71 +2516,138 @@
                     <div class="masonry-item" data-category="projects" onclick="openImage(this.querySelector('img').src,'SIH 2025-3')"><img src="./Projects/SIH_2025 (3).jpg"><div class="masonry-caption">SIH Moments</div></div>
   
                     
-                    <!-- BLENDER -->
-                    <div class="masonry-item" data-category="extracurriculars" onclick="openImage(this.querySelector('img').src,'Blender 1')">
-                        <img src="./Extracurriculars/BLENDER.jpg">
-                        <div class="masonry-caption">Blender</div>
-                    </div>
-                    
-                    <div class="masonry-item" data-category="extracurriculars" onclick="openImage(this.querySelector('img').src,'Blender 2')">
-                        <img src="./Extracurriculars/BLENDER (2).jpg">
-                        <div class="masonry-caption">Blender</div>
-                    </div>
                     
                     <!-- CRYPTOGUARD -->
                     <div class="masonry-item" data-category="extracurriculars" onclick="openImage(this.querySelector('img').src,'Cryptoguard')">
                         <img src="./Extracurriculars/CRYPTOGUARD.jpg">
                         <div class="masonry-caption">Cryptoguard</div>
                     </div>
-                    
-                    <!-- <div class="masonry-item" data-category="extracurriculars" onclick="openImage(this.querySelector('img').src,'Cryptoguard OC')">
-                        <img src="./Extracurriculars/CRYPTOGUARD_OC.jpg">
-                        <div class="masonry-caption">Cryptoguard</div>
-                    </div> -->
-                    
-                    <!-- DATADASH -->
-                    <div class="masonry-item" data-category="extracurriculars" onclick="openImage(this.querySelector('img').src,'Datadash 1')"><img src="./Extracurriculars/DATADASH (1).jpg"><div class="masonry-caption">Datadash</div></div>
-                    <div class="masonry-item" data-category="extracurriculars" onclick="openImage(this.querySelector('img').src,'Datadash 2')"><img src="./Extracurriculars/DATADASH (2).jpg"><div class="masonry-caption">Datadash</div></div>
-                    <!-- <div class="masonry-item" data-category="extracurriculars" onclick="openImage(this.querySelector('img').src,'Datadash 3')"><img src="./Extracurriculars/DATADASH (3).jpg"><div class="masonry-caption">Datadash</div></div> -->
-                    <!-- <div class="masonry-item" data-category="extracurriculars" onclick="openImage(this.querySelector('img').src,'Datadash 4')"><img src="./Extracurriculars/DATADASH (4).jpg"><div class="masonry-caption">Datadash</div></div> -->
-                    <div class="masonry-item" data-category="extracurriculars" onclick="openImage(this.querySelector('img').src,'Datadash')"><img src="./Extracurriculars/DATADASH.jpg"><div class="masonry-caption">Datadash</div></div>
-                    <div class="masonry-item" data-category="extracurriculars" onclick="openImage(this.querySelector('img').src,'Datadash Full')"><img src="./Extracurriculars/DATADASH_FULL.png"><div class="masonry-caption">Datadash</div></div>
-                    <div class="masonry-item" data-category="extracurriculars" onclick="openImage(this.querySelector('img').src,'Datadash OC')"><img src="./Extracurriculars/DATADASH_OC.png"><div class="masonry-caption">Datadash</div></div>
-                    
+
                     <!-- IITM -->
                     <div class="masonry-item" data-category="extracurriculars" onclick="openImage(this.querySelector('img').src,'IITM')">
                         <img src="./Extracurriculars/IITM.png">
                         <div class="masonry-caption">IITM</div>
                     </div>
-                    
-                    <!-- MLA -->
-                    <div class="masonry-item" data-category="extracurriculars" onclick="openImage(this.querySelector('img').src,'MLA 1')"><img src="./Extracurriculars/MLA (1).jpg"><div class="masonry-caption">MLA Event</div></div>
-                    <div class="masonry-item" data-category="extracurriculars" onclick="openImage(this.querySelector('img').src,'MLA 2')"><img src="./Extracurriculars/MLA (2).jpg"><div class="masonry-caption">MLA Event</div></div>
-                    <div class="masonry-item" data-category="extracurriculars" onclick="openImage(this.querySelector('img').src,'MLA 3')"><img src="./Extracurriculars/MLA (3).jpg"><div class="masonry-caption">MLA Event</div></div>
-                    <div class="masonry-item" data-category="extracurriculars" onclick="openImage(this.querySelector('img').src,'MLA 4')"><img src="./Extracurriculars/MLA (4).jpg"><div class="masonry-caption">MLA Event</div></div>
-                    
+
+                    <!-- BLENDER 1 -->
+                    <div class="masonry-item" data-category="extracurriculars" onclick="openImage(this.querySelector('img').src,'Blender 1')">
+                        <img src="./Extracurriculars/BLENDER.jpg">
+                        <div class="masonry-caption">Blender</div>
+                    </div>
+
+                    <!-- DATADASH 1 -->
+                    <div class="masonry-item" data-category="extracurriculars" onclick="openImage(this.querySelector('img').src,'Datadash 1')">
+                        <img src="./Extracurriculars/DATADASH (1).jpg">
+                        <div class="masonry-caption">Datadash</div>
+                    </div>
+
+                    <!-- MLA 1 -->
+                    <div class="masonry-item" data-category="extracurriculars" onclick="openImage(this.querySelector('img').src,'MLA 1')">
+                        <img src="./Extracurriculars/MLA (1).jpg">
+                        <div class="masonry-caption">MLA Event</div>
+                    </div>
+
+                    <!-- RAS 14 -->
+                    <div class="masonry-item" data-category="extracurriculars" onclick="openImage(this.querySelector('img').src,'RAS 14')">
+                        <img src="./Extracurriculars/RAS (14).jpg">
+                        <div class="masonry-caption">IEEE RAS</div>
+                    </div>
+
+                    <!-- TCR 2 -->
+                    <div class="masonry-item" data-category="extracurriculars" onclick="openImage(this.querySelector('img').src,'TCR 2')">
+                        <img src="./Extracurriculars/TCR (2).jpg">
+                        <div class="masonry-caption">TCR</div>
+                    </div>
+
                     <!-- OPTIFIX -->
                     <div class="masonry-item" data-category="extracurriculars" onclick="openImage(this.querySelector('img').src,'Optifix')">
                         <img src="./Extracurriculars/OPTIFIX.png">
                         <div class="masonry-caption">Optifix</div>
                     </div>
-                    
-                    <!-- RAS -->
-                    <div class="masonry-item" data-category="extracurriculars" onclick="openImage(this.querySelector('img').src,'RAS 14')"><img src="./Extracurriculars/RAS (14).jpg"><div class="masonry-caption">IEEE RAS</div></div>
-                    <div class="masonry-item" data-category="extracurriculars" onclick="openImage(this.querySelector('img').src,'RAS 17')"><img src="./Extracurriculars/RAS (17).jpg"><div class="masonry-caption">IEEE RAS</div></div>
-                    
+
+                    <!-- DATADASH FULL -->
+                    <div class="masonry-item" data-category="extracurriculars" onclick="openImage(this.querySelector('img').src,'Datadash Full')">
+                        <img src="./Extracurriculars/DATADASH_FULL.png">
+                        <div class="masonry-caption">Datadash</div>
+                    </div>
+
+                    <!-- MLA 2 -->
+                    <div class="masonry-item" data-category="extracurriculars" onclick="openImage(this.querySelector('img').src,'MLA 2')">
+                        <img src="./Extracurriculars/MLA (2).jpg">
+                        <div class="masonry-caption">MLA Event</div>
+                    </div>
+
+                    <!-- BLENDER 2 -->
+                    <div class="masonry-item" data-category="extracurriculars" onclick="openImage(this.querySelector('img').src,'Blender 2')">
+                        <img src="./Extracurriculars/BLENDER (2).jpg">
+                        <div class="masonry-caption">Blender</div>
+                    </div>
+
+                    <!-- RAS 17 -->
+                    <div class="masonry-item" data-category="extracurriculars" onclick="openImage(this.querySelector('img').src,'RAS 17')">
+                        <img src="./Extracurriculars/RAS (17).jpg">
+                        <div class="masonry-caption">IEEE RAS</div>
+                    </div>
+
+                    <!-- TCR 3 -->
+                    <div class="masonry-item" data-category="extracurriculars" onclick="openImage(this.querySelector('img').src,'TCR 3')">
+                        <img src="./Extracurriculars/TCR (3).jpg">
+                        <div class="masonry-caption">TCR</div>
+                    </div>
+
+                    <!-- DATADASH OC -->
+                    <div class="masonry-item" data-category="extracurriculars" onclick="openImage(this.querySelector('img').src,'Datadash OC')">
+                        <img src="./Extracurriculars/DATADASH_OC.png">
+                        <div class="masonry-caption">Datadash</div>
+                    </div>
+
+                    <!-- MLA 3 -->
+                    <div class="masonry-item" data-category="extracurriculars" onclick="openImage(this.querySelector('img').src,'MLA 3')">
+                        <img src="./Extracurriculars/MLA (3).jpg">
+                        <div class="masonry-caption">MLA Event</div>
+                    </div>
+
+                    <!-- TCR SHOWCASE 1 -->
+                    <div class="masonry-item" data-category="extracurriculars" onclick="openImage(this.querySelector('img').src,'TCR Showcase 1')">
+                        <img src="./Extracurriculars/TCR_SHOWCASE (1).jpg">
+                        <div class="masonry-caption">TCR Showcase</div>
+                    </div>
+
+                    <!-- DATADASH -->
+                    <div class="masonry-item" data-category="extracurriculars" onclick="openImage(this.querySelector('img').src,'Datadash')">
+                        <img src="./Extracurriculars/DATADASH.jpg">
+                        <div class="masonry-caption">Datadash</div>
+                    </div>
+
+                    <!-- MLA 4 -->
+                    <div class="masonry-item" data-category="extracurriculars" onclick="openImage(this.querySelector('img').src,'MLA 4')">
+                        <img src="./Extracurriculars/MLA (4).jpg">
+                        <div class="masonry-caption">MLA Event</div>
+                    </div>
+
                     <!-- TCR -->
-                    <div class="masonry-item" data-category="extracurriculars" onclick="openImage(this.querySelector('img').src,'TCR 2')"><img src="./Extracurriculars/TCR (2).jpg"><div class="masonry-caption">TCR</div></div>
-                    <div class="masonry-item" data-category="extracurriculars" onclick="openImage(this.querySelector('img').src,'TCR 3')"><img src="./Extracurriculars/TCR (3).jpg"><div class="masonry-caption">TCR</div></div>
-                    <div class="masonry-item" data-category="extracurriculars" onclick="openImage(this.querySelector('img').src,'TCR')"><img src="./Extracurriculars/TCR.jpg"><div class="masonry-caption">TCR</div></div>
-                    
+                    <div class="masonry-item" data-category="extracurriculars" onclick="openImage(this.querySelector('img').src,'TCR')">
+                        <img src="./Extracurriculars/TCR.jpg">
+                        <div class="masonry-caption">TCR</div>
+                    </div>
+
+                    <!-- TCR SHOWCASE 2 -->
+                    <div class="masonry-item" data-category="extracurriculars" onclick="openImage(this.querySelector('img').src,'TCR Showcase 2')">
+                        <img src="./Extracurriculars/TCR_SHOWCASE (2).jpg">
+                        <div class="masonry-caption">TCR Showcase</div>
+                    </div>
+
+                    <!-- TCR SHOWCASE 3 -->
+                    <div class="masonry-item" data-category="extracurriculars" onclick="openImage(this.querySelector('img').src,'TCR Showcase 3')">
+                        <img src="./Extracurriculars/TCR_SHOWCASE (3).jpg">
+                        <div class="masonry-caption">TCR Showcase</div>
+                    </div>
+
                     <!-- TCR SHOWCASE -->
-                    <div class="masonry-item" data-category="extracurriculars" onclick="openImage(this.querySelector('img').src,'TCR Showcase 1')"><img src="./Extracurriculars/TCR_SHOWCASE (1).jpg"><div class="masonry-caption">TCR Showcase</div></div>
-                    <div class="masonry-item" data-category="extracurriculars" onclick="openImage(this.querySelector('img').src,'TCR Showcase 2')"><img src="./Extracurriculars/TCR_SHOWCASE (2).jpg"><div class="masonry-caption">TCR Showcase</div></div>
-                    <div class="masonry-item" data-category="extracurriculars" onclick="openImage(this.querySelector('img').src,'TCR Showcase 3')"><img src="./Extracurriculars/TCR_SHOWCASE (3).jpg"><div class="masonry-caption">TCR Showcase</div></div>
-                    <div class="masonry-item" data-category="extracurriculars" onclick="openImage(this.querySelector('img').src,'TCR Showcase')"><img src="./Extracurriculars/TCR_SHOWCASE.jpg"><div class="masonry-caption">TCR Showcase</div></div>
-  
-                    
+                    <div class="masonry-item" data-category="extracurriculars" onclick="openImage(this.querySelector('img').src,'TCR Showcase')">
+                        <img src="./Extracurriculars/TCR_SHOWCASE.jpg">
+                        <div class="masonry-caption">TCR Showcase</div>
+                    </div>
                 </div>
             </div>
 
@@ -2899,10 +3112,10 @@
         };
 
         const certData = {
-            'aws': { title: 'Certificate of Appreciation', img: './Heliverse.jpg' },
-            'tf': { title: 'Certificate of Completion', img: './Smartbridge.jpg' }, // Placeholders
-            'kungfu': { title: 'Kung Fu Black Belt', img: 'https://images.unsplash.com/photo-1552072092-7f9b8d63efcb?q=80&w=800&auto=format&fit=crop' },
-            'dl': { title: 'Deep Learning Specialization', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/DeepLearning.AI_logo.svg/1200px-DeepLearning.AI_logo.svg.png' }
+            'aws': { title: 'GDG x Heliverse', img: './Heliverse.jpg' },
+            'tf': { title: 'SmartBridge x Google', img: './Smartbridge.jpg' }, // Placeholders
+            'kungfu': { title: 'Hack4Change - Charcha', img: './Charcha_cert.png' },
+            'dl': { title: 'MERN Stack Workshop', img: './Mern_cert.png' }
         };
 
         // NEW: Experience Data
