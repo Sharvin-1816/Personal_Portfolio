@@ -1706,200 +1706,256 @@
             line-height: 1.5;
         }
 
-        /* ============================================
-           MOBILE & TABLET LAYOUT (max-width: 1024px)
-           Desktop (> 1024px): 100% Untouched
-           ============================================ */
-
-        /* --- Mobile Nav Button (hidden on desktop) --- */
-        .mobile-menu-btn {
+        /* ========================================
+           HAMBURGER MENU STYLES (Mobile/Tablet)
+           ======================================== */
+        .mobile-topbar {
             display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 56px;
+            background: rgba(5, 5, 5, 0.92);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 900;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 1.5rem;
         }
 
-        /* --- Mobile Fullscreen Nav Overlay (hidden on desktop) --- */
+        .topbar-brand {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            color: var(--text-primary);
+        }
+
+        .hamburger-btn {
+            width: 44px;
+            height: 44px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            z-index: 1002;
+        }
+
+        .hamburger-btn span {
+            display: block;
+            width: 22px;
+            height: 2px;
+            background: var(--text-primary);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            transform-origin: center;
+        }
+
+        .hamburger-btn.active span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+
+        .hamburger-btn.active span:nth-child(2) {
+            opacity: 0;
+            transform: scaleX(0);
+        }
+
+        .hamburger-btn.active span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
         .mobile-nav-overlay {
             display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+            background: rgba(5, 5, 5, 0.97);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            z-index: 899;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        /* ============================================ */
+        .mobile-nav-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .mobile-nav-overlay .mobile-nav-link {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            padding: 1rem 2rem;
+            transition: all 0.3s;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .mobile-nav-overlay.active .mobile-nav-link {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .mobile-nav-overlay.active .mobile-nav-link:nth-child(1) {
+            transition-delay: 0.05s;
+        }
+
+        .mobile-nav-overlay.active .mobile-nav-link:nth-child(2) {
+            transition-delay: 0.1s;
+        }
+
+        .mobile-nav-overlay.active .mobile-nav-link:nth-child(3) {
+            transition-delay: 0.15s;
+        }
+
+        .mobile-nav-overlay.active .mobile-nav-link:nth-child(4) {
+            transition-delay: 0.2s;
+        }
+
+        .mobile-nav-overlay.active .mobile-nav-link:nth-child(5) {
+            transition-delay: 0.25s;
+        }
+
+        .mobile-nav-overlay.active .mobile-nav-link:nth-child(6) {
+            transition-delay: 0.3s;
+        }
+
+        .mobile-nav-overlay.active .mobile-nav-link:nth-child(7) {
+            transition-delay: 0.35s;
+        }
+
+        .mobile-nav-link:hover,
+        .mobile-nav-link:active {
+            color: var(--text-primary) !important;
+        }
+
+        .mobile-nav-socials {
+            display: flex;
+            gap: 1.2rem;
+            margin-top: 2.5rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.4s 0.4s;
+        }
+
+        .mobile-nav-overlay.active .mobile-nav-socials {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .mobile-nav-socials a {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border-color);
+            border-radius: 50%;
+            color: var(--text-secondary);
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .mobile-nav-socials a:hover {
+            color: var(--text-primary);
+            border-color: var(--text-primary);
+        }
+
+        /* ========================================
+           RESPONSIVE: TABLET LANDSCAPE (≤1024px)
+           ======================================== */
         @media (max-width: 1024px) {
 
-            /* --- Grid: Stack to single column --- */
+            /* Show hamburger top bar */
+            .mobile-topbar {
+                display: flex;
+            }
+
+            .mobile-nav-overlay {
+                display: flex;
+            }
+
+            /* Grid → single column */
             .main-grid {
                 grid-template-columns: 1fr;
+                border: none;
             }
 
-            /* --- Identity Panel → Sticky Mobile Top Bar --- */
+            /* Identity panel as compact header (not sticky sidebar) */
             .identity-panel {
-                position: sticky;
-                top: 0;
+                position: relative;
                 height: auto;
-                min-height: unset;
-                padding: 1.2rem 1.8rem;
-                z-index: 500;
+                padding: 5rem 2rem 3rem;
                 border-right: none;
                 border-bottom: 1px solid var(--border-color);
-                background: rgba(5, 5, 5, 0.92);
-                backdrop-filter: blur(20px);
-
-                /* Horizontal layout: name on left, actions on right */
-                flex-direction: row;
-                justify-content: space-between;
                 align-items: center;
-            }
-
-            /* Hide subtitle, nav, social on mobile top bar */
-            .identity-panel .brand-header .subtitle {
-                display: none;
-            }
-
-            .identity-panel .nav-vertical {
-                display: none !important;
-            }
-
-            .identity-panel .social-footer {
-                display: none;
-            }
-
-            /* Brand name: compact horizontal */
-            .brand-header {
-                margin: 0;
+                text-align: center;
             }
 
             .brand-header h1 {
-                font-size: 2rem;
-                line-height: 1;
+                font-size: 4rem;
                 transform: scaleX(1);
-                white-space: nowrap;
+                white-space: normal;
                 margin-left: 0;
-                margin-bottom: 0;
                 letter-spacing: -2px;
+                margin-bottom: 1.5rem;
             }
 
-            /* --- Hamburger Button --- */
-            .mobile-menu-btn {
-                display: flex;
-                flex-direction: column;
+            .brand-header .subtitle {
+                border-left: none;
+                padding-left: 0;
+                margin: 0 auto;
+                max-width: 100%;
+            }
+
+            /* Hide sidebar nav (hamburger replaces it) */
+            .nav-vertical {
+                display: none;
+            }
+
+            .social-footer {
+                margin-top: 2rem;
                 justify-content: center;
-                gap: 5px;
-                width: 44px;
-                height: 44px;
-                background: none;
-                border: 1px solid var(--border-color);
-                border-radius: 4px;
-                padding: 10px;
-                flex-shrink: 0;
-                cursor: default;
-                transition: border-color 0.3s;
             }
 
-            .mobile-menu-btn:hover {
-                border-color: var(--text-primary);
-            }
-
-            .mobile-menu-btn span {
-                display: block;
-                width: 100%;
-                height: 1.5px;
-                background: var(--text-primary);
-                transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-                transform-origin: center;
-            }
-
-            /* X animation when open */
-            .mobile-menu-btn.open span:nth-child(1) {
-                transform: translateY(6.5px) rotate(45deg);
-            }
-
-            .mobile-menu-btn.open span:nth-child(2) {
-                opacity: 0;
-                transform: scaleX(0);
-            }
-
-            .mobile-menu-btn.open span:nth-child(3) {
-                transform: translateY(-6.5px) rotate(-45deg);
-            }
-
-            /* --- Fullscreen Nav Overlay --- */
-            .mobile-nav-overlay {
-                display: flex;
-                flex-direction: column;
-                justify-content: center;
-                align-items: flex-start;
-                position: fixed;
-                inset: 0;
-                background: rgba(5, 5, 5, 0.98);
-                backdrop-filter: blur(20px);
-                z-index: 400;
-                padding: 6rem 2.5rem 3rem 2.5rem;
-                /* Hidden by default */
-                opacity: 0;
-                pointer-events: none;
-                transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-            }
-
-            .mobile-nav-overlay.open {
-                opacity: 1;
-                pointer-events: all;
-            }
-
-            /* Nav links inside the overlay */
-            .mobile-nav-overlay .mobile-nav-links {
-                list-style: none;
-                padding: 0;
-                margin: 0;
-                width: 100%;
-            }
-
-            .mobile-nav-overlay .mobile-nav-links li {
-                border-bottom: 1px solid var(--border-color);
-            }
-
-            .mobile-nav-overlay .mobile-nav-links a {
-                font-family: var(--font-display);
-                font-size: 2.5rem;
-                font-weight: 700;
-                color: var(--text-secondary);
-                text-decoration: none;
-                text-transform: uppercase;
-                display: block;
-                padding: 1rem 0;
-                letter-spacing: -1px;
-                transition: color 0.3s, letter-spacing 0.3s;
-                opacity: 0.7;
-            }
-
-            .mobile-nav-overlay .mobile-nav-links a:hover,
-            .mobile-nav-overlay .mobile-nav-links a.active {
-                color: var(--text-primary);
-                opacity: 1;
-                letter-spacing: 0px;
-            }
-
-            /* Mobile overlay social icons */
-            .mobile-nav-overlay .mobile-social {
-                display: flex;
-                gap: 1rem;
-                margin-top: 3rem;
-            }
-
-            /* --- Content sections --- */
+            /* Content sections */
             section {
-                padding: 4rem 2rem;
+                padding: 4rem 2.5rem;
             }
 
             .section-number {
                 font-size: 5rem;
                 top: 1rem;
                 right: 1rem;
+                opacity: 0.15;
             }
 
-            /* Big statement */
             .big-statement {
-                font-size: 2.2rem;
+                font-size: 2rem;
             }
 
-            /* Projects */
+            /* Project cards */
             .project-header {
                 grid-template-columns: 1fr;
                 gap: 0.5rem;
@@ -1917,33 +1973,65 @@
                 gap: 4rem;
             }
 
-            /* Gallery */
-            .gallery-layout {
-                grid-template-columns: 1fr;
-            }
-
-            /* Masonry */
+            /* Masonry → 2 columns */
             .masonry-grid {
-                grid-template-columns: repeat(2, 1fr);
+                grid-template-columns: 1fr 1fr;
             }
 
-            /* Cert */
-            .cert-img-container {
-                max-width: 100%;
+            /* Disable custom cursor on touch devices */
+            .cursor-terminal {
+                display: none !important;
             }
 
-            /* Detail Overlay */
+            html,
+            body,
+            * {
+                cursor: auto !important;
+            }
+
+            /* Project images always show color on touch */
+            .project-image-wrapper img {
+                filter: grayscale(40%);
+            }
+
+            .project-overlay {
+                display: none;
+            }
+
+            /* Overlays: mobile-friendly padding */
+            .detail-content,
+            .exp-modal-content,
+            .all-projects-container {
+                padding: 4rem 1.5rem;
+            }
+
             .detail-title {
                 font-size: 2.5rem;
             }
 
             .detail-meta-grid {
-                grid-template-columns: 1fr 1fr;
-                gap: 1.5rem;
+                grid-template-columns: 1fr;
             }
 
             .detail-title-wrapper {
                 padding: 0 2rem;
+            }
+
+            .close-btn {
+                top: 1rem;
+                right: 1rem;
+                width: 50px;
+                height: 50px;
+            }
+
+            /* Gallery layout */
+            .gallery-layout {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            /* Gallery caption always visible (no hover on touch) */
+            .gallery-caption {
+                opacity: 1;
             }
 
             /* Contact */
@@ -1952,64 +2040,183 @@
                 gap: 2rem;
             }
 
-            /* Disable cursor */
-            .cursor-terminal {
-                display: none;
-            }
-
-            * {
-                cursor: auto !important;
-            }
-
-            /* Modals */
-            .exp-modal-content {
-                padding: 4rem 2rem;
+            /* Certs */
+            .cert-img-container {
+                max-width: 100%;
             }
 
             .exp-role-title {
-                font-size: 2.2rem;
-            }
-
-            .all-projects-container {
-                padding: 4rem 2rem;
+                font-size: 2rem;
             }
 
             .all-projects-grid {
-                grid-template-columns: repeat(2, 1fr);
+                grid-template-columns: 1fr 1fr;
             }
 
-            /* Category cards */
-            .category-list {
-                flex-direction: column;
-                gap: 1.5rem;
+            /* Loading screen */
+            .signature-svg {
+                width: 350px;
+                height: 150px;
             }
 
-            .category-card {
-                width: 100%;
-            }
-
-            .gallery-categories-view .btn-text-back {
-                position: relative;
-                top: 0;
-                left: 0;
-                margin-bottom: 2rem;
+            .signature-text {
+                font-size: 100px;
             }
         }
 
-        /* ============================================
-           SMALL PHONES (max-width: 600px)
-           ============================================ */
-        @media (max-width: 600px) {
+        /* ========================================
+           RESPONSIVE: iPad PORTRAIT / LARGE PHONE (≤768px)
+           ======================================== */
+        @media (max-width: 768px) {
 
-            /* Brand name */
-            .brand-header h1 {
-                font-size: 1.6rem;
-                letter-spacing: -1.5px;
+            .identity-panel {
+                padding: 4.5rem 1.5rem 2.5rem;
             }
 
-            /* Overlay nav links smaller */
-            .mobile-nav-overlay .mobile-nav-links a {
-                font-size: 1.8rem;
+            .brand-header h1 {
+                font-size: 3.2rem;
+            }
+
+            section {
+                padding: 3.5rem 1.5rem;
+            }
+
+            .big-statement {
+                font-size: 1.7rem;
+            }
+
+            /* Force subtitle span to new line for readability */
+            .big-statement span {
+                display: block;
+                margin-top: 0.5rem;
+            }
+
+            /* Timeline: stack title/date vertically */
+            .timeline-header {
+                flex-direction: column;
+                gap: 0.3rem;
+            }
+
+            .role-date {
+                font-size: 0.8rem;
+            }
+
+            .timeline-wrapper {
+                padding-left: 2rem;
+                margin-left: 0.5rem;
+            }
+
+            .timeline-item::before {
+                left: -2.35rem;
+            }
+
+            .timeline-item:hover {
+                transform: translateX(8px);
+            }
+
+            /* Project cards */
+            .project-image-wrapper {
+                height: 200px;
+            }
+
+            .project-title {
+                font-size: 1.5rem;
+            }
+
+            .project-list {
+                gap: 3rem;
+            }
+
+            /* Skills */
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            /* Loading screen */
+            .signature-svg {
+                width: 280px;
+                height: 120px;
+            }
+
+            .signature-text {
+                font-size: 80px;
+            }
+
+            .loader-status {
+                letter-spacing: 2px;
+                font-size: 0.7rem;
+            }
+
+            /* Overlays */
+            .detail-header {
+                height: 35vh !important;
+            }
+
+            .detail-title {
+                font-size: 2rem;
+            }
+
+            .detail-content,
+            .exp-modal-content,
+            .all-projects-container {
+                padding: 3rem 1.2rem;
+            }
+
+            /* Contact form */
+            .contact-form {
+                max-width: 100%;
+            }
+
+            .form-input,
+            .form-textarea {
+                font-size: 1rem;
+            }
+
+            /* Gallery */
+            .gallery-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .all-projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ========================================
+           RESPONSIVE: SMALL PHONES (≤480px)
+           ======================================== */
+        @media (max-width: 480px) {
+
+            .mobile-topbar {
+                padding: 0 1rem;
+                height: 50px;
+            }
+
+            .topbar-brand {
+                font-size: 1rem;
+            }
+
+            .mobile-nav-overlay .mobile-nav-link {
+                font-size: 1.5rem;
+                padding: 0.8rem 1.5rem;
+            }
+
+            .identity-panel {
+                padding: 4rem 1rem 2rem;
+            }
+
+            .brand-header h1 {
+                font-size: 2.5rem;
+                letter-spacing: -1px;
+            }
+
+            .brand-header .subtitle {
+                font-size: 0.9rem;
+            }
+
+            .social-icon-link {
+                width: 44px;
+                height: 44px;
             }
 
             section {
@@ -2017,119 +2224,107 @@
             }
 
             .section-number {
-                font-size: 3.5rem;
+                display: none;
             }
 
             .big-statement {
-                font-size: 1.75rem;
+                font-size: 1.4rem;
             }
 
-            .big-statement span {
-                display: block;
-                margin-top: 0.75rem;
-            }
-
-            /* Timeline */
-            .timeline-wrapper {
-                padding-left: 1.5rem;
-                margin-left: 0;
-            }
-
-            .timeline-item::before {
-                left: -1.85rem;
-                width: 0.6rem;
-                height: 0.6rem;
-                top: 2.5rem;
-            }
-
-            .timeline-header {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 0.3rem;
-            }
-
-            .role-date {
-                text-align: left;
-                font-size: 0.8rem;
-            }
-
-            .role-title {
-                font-size: 1.2rem;
-            }
-
-            .role-org {
-                display: block;
-                margin-left: 0;
-                font-size: 0.9rem;
-            }
-
-            /* Project images */
-            .project-image-wrapper {
-                height: 190px;
-            }
-
-            .project-title {
-                font-size: 1.5rem;
-            }
-
-            /* Masonry: single col on phones */
+            /* Masonry → 1 column */
             .masonry-grid {
                 grid-template-columns: 1fr;
             }
 
-            /* Gallery caption always visible (no hover on mobile) */
-            .gallery-caption {
-                opacity: 1;
+            /* Skills */
+            .skill-tag {
+                width: 100%;
+                justify-content: center;
             }
 
-            /* Gallery cards */
-            .grid-project-img {
+            .skill-category {
+                padding: 1.5rem;
+            }
+
+            /* Project cards */
+            .project-image-wrapper {
                 height: 180px;
             }
 
-            .all-projects-grid {
-                grid-template-columns: 1fr;
+            .project-title {
+                font-size: 1.3rem;
             }
 
-            /* Contact */
-            .contact-title {
-                font-size: 2.2rem;
+            .project-desc {
+                font-size: 0.9rem;
+                max-width: 100%;
             }
 
-            .contact-header p {
-                text-align: left;
+            .project-list {
+                gap: 2.5rem;
             }
 
-            .detail-meta-grid {
-                grid-template-columns: 1fr;
+            /* Timeline */
+            .role-title {
+                font-size: 1.1rem;
             }
 
-            .detail-title {
-                font-size: 1.8rem;
-            }
-
-            .exp-role-title {
-                font-size: 1.7rem;
-            }
-
-            .exp-modal-content,
-            .all-projects-container,
-            .full-gallery-content {
-                padding: 3rem 1.2rem;
-            }
-
-            /* Skills grid: 1 col on phones */
-            .skills-grid {
-                grid-template-columns: 1fr;
-            }
-
-            /* Cert grid: 1 col */
+            /* Certifications */
             .cert-grid {
                 grid-template-columns: 1fr;
             }
+
+            .cert-card {
+                padding: 1.5rem;
+            }
+
+            /* Contact */
+            .btn-outline {
+                width: 100%;
+                text-align: center;
+                padding: 1rem 2rem;
+            }
+
+            /* Loading screen */
+            .signature-svg {
+                width: 220px;
+                height: 100px;
+            }
+
+            .signature-text {
+                font-size: 60px;
+            }
+
+            .loader-status {
+                letter-spacing: 1.5px;
+                font-size: 0.65rem;
+            }
+
+            /* Overlays */
+            .detail-header {
+                height: 28vh !important;
+            }
+
+            .detail-title {
+                font-size: 1.6rem;
+            }
+
+            .close-btn {
+                width: 44px;
+                height: 44px;
+                top: 0.8rem;
+                right: 0.8rem;
+            }
+
+            /* Lightbox */
+            #lightbox-img {
+                max-width: 95% !important;
+            }
+
+            #lightbox-caption {
+                font-size: 1rem !important;
+            }
         }
-
-
 
         /* --- GITHUB BUTTON (PROJECT DETAIL) --- */
         .btn-github {
@@ -2201,34 +2396,33 @@
     <!-- TOAST NOTIFICATION (NEW) -->
     <div id="toast" class="toast">Message Sent!</div>
 
-    <!-- MOBILE FULLSCREEN NAV OVERLAY (only shown on mobile/tablet) -->
+    <!-- MAIN PORTFOLIO WRAPPER -->
+    <!-- MOBILE TOP BAR & NAV OVERLAY -->
+    <div class="mobile-topbar" id="mobile-topbar">
+        <span class="topbar-brand">Sharvin Joshi</span>
+        <button class="hamburger-btn" id="hamburger-btn" aria-label="Toggle navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </div>
+
     <div class="mobile-nav-overlay" id="mobile-nav-overlay">
-        <ul class="mobile-nav-links">
-            <li><a href="#intro" class="mobile-nav-link active">About</a></li>
-            <li><a href="#work" class="mobile-nav-link">Projects</a></li>
-            <li><a href="#skills" class="mobile-nav-link">Skills</a></li>
-            <li><a href="#certifications" class="mobile-nav-link">Certifications</a></li>
-            <li><a href="#experience" class="mobile-nav-link">Trajectory</a></li>
-            <li><a href="#gallery" class="mobile-nav-link">Life & Lab</a></li>
-            <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
-        </ul>
-        <div class="mobile-social">
-            <a href="mailto:sharvin.v.joshi@gmail.com" class="social-icon-link" aria-label="Email">
-                <i data-lucide="mail"></i>
-            </a>
-            <a href="#" class="social-icon-link" aria-label="LinkedIn">
-                <i data-lucide="linkedin"></i>
-            </a>
-            <a href="#" class="social-icon-link" aria-label="GitHub">
-                <i data-lucide="github"></i>
-            </a>
-            <a href="#" class="social-icon-link" aria-label="Resume">
-                <i data-lucide="file-text"></i>
-            </a>
+        <a href="#intro" class="mobile-nav-link">About</a>
+        <a href="#work" class="mobile-nav-link">Projects</a>
+        <a href="#skills" class="mobile-nav-link">Skills</a>
+        <a href="#certifications" class="mobile-nav-link">Certifications</a>
+        <a href="#experience" class="mobile-nav-link">Trajectory</a>
+        <a href="#gallery" class="mobile-nav-link">Gallery</a>
+        <a href="#contact" class="mobile-nav-link">Contact</a>
+        <div class="mobile-nav-socials">
+            <a href="mailto:sharvin.v.joshi@gmail.com"><i data-lucide="mail"></i></a>
+            <a href="#"><i data-lucide="linkedin"></i></a>
+            <a href="#"><i data-lucide="github"></i></a>
+            <a href="#"><i data-lucide="file"></i></a>
         </div>
     </div>
 
-    <!-- MAIN PORTFOLIO WRAPPER -->
     <div class="main-wrapper" id="main-wrapper">
         <div class="main-grid">
 
@@ -2258,11 +2452,6 @@
                 <!-- <div class="profile-avatar">
                     <img src="./shar.png" alt="Sharvin">
                 </div> -->
-
-                <!-- Hamburger button: only visible on mobile/tablet via CSS -->
-                <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open Navigation">
-                    <span></span><span></span><span></span>
-                </button>
 
                 <div class="social-footer reveal-up">
                     <a href="mailto:sharvin.v.joshi@gmail.com" class="social-icon-link" aria-label="Email"
@@ -3482,8 +3671,6 @@
         const TEMPLATE_ID_ADMIN = window.ENV.EMAIL_TEMPLATE_ADMIN;
         const TEMPLATE_ID_USER = window.ENV.EMAIL_TEMPLATE_USER;
 
-        console.log.out(EMAIL_SERVICE_ID);
-
 
         // Initialize Supabase (Silent Mode)
         let supabase = null;
@@ -4118,40 +4305,46 @@
             document.body.style.overflow = 'auto';
         }
 
-        /* ======== MOBILE HAMBURGER MENU ======== */
+        // ========================================
+        // HAMBURGER MENU LOGIC
+        // ========================================
         (function () {
-            const btn = document.getElementById('mobile-menu-btn');
-            const overlay = document.getElementById('mobile-nav-overlay');
-            if (!btn || !overlay) return;
+            const hamburger = document.getElementById('hamburger-btn');
+            const navOverlay = document.getElementById('mobile-nav-overlay');
+            const mobileLinks = document.querySelectorAll('.mobile-nav-link');
 
-            function openMenu() {
-                btn.classList.add('open');
-                overlay.classList.add('open');
-                document.body.style.overflow = 'hidden';
+            if (!hamburger || !navOverlay) return;
+
+            function toggleNav() {
+                hamburger.classList.toggle('active');
+                navOverlay.classList.toggle('active');
+                document.body.style.overflow = navOverlay.classList.contains('active') ? 'hidden' : '';
             }
 
-            function closeMenu() {
-                btn.classList.remove('open');
-                overlay.classList.remove('open');
+            function closeNav() {
+                hamburger.classList.remove('active');
+                navOverlay.classList.remove('active');
                 document.body.style.overflow = '';
             }
 
-            btn.addEventListener('click', function () {
-                if (overlay.classList.contains('open')) {
-                    closeMenu();
-                } else {
-                    openMenu();
+            hamburger.addEventListener('click', toggleNav);
+
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', function () {
+                    closeNav();
+                });
+            });
+
+            // Close nav on escape key
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && navOverlay.classList.contains('active')) {
+                    closeNav();
                 }
             });
 
-            // Close when a nav link is tapped
-            overlay.querySelectorAll('.mobile-nav-link').forEach(function (link) {
-                link.addEventListener('click', function () {
-                    closeMenu();
-                });
-            });
+            // Re-init Lucide icons for mobile nav overlay
+            lucide.createIcons();
         })();
-        /* ======================================== */
     </script>
 </body>
 
