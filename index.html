@@ -10,7 +10,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Space+Grotesk:wght@300;400;500;600&family=Syne:wght@400;500;700;800&display=swap"
         rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest" defer></script>
+    <script src="https://unpkg.com/lucide@1.25.0" defer></script>
     <link rel="stylesheet" type='text/css' href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
     <script src="./env.js"></script>
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js" defer></script>
@@ -194,6 +194,7 @@
             left: 0;
             width: 100%;
             height: 100vh;
+            height: 100dvh;
             background-color: #050505;
             background-image:
                 linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
@@ -308,6 +309,7 @@
             position: sticky;
             top: 0;
             height: 100vh;
+            height: 100dvh;
             padding: 5rem 4rem;
             padding-bottom: 6rem;
             display: flex;
@@ -321,16 +323,16 @@
 
         .brand-header h1 {
             font-family: var(--font-display);
-            font-size: 6.5rem;
+            font-size: clamp(3.5rem, 2.2rem + 4vw, 6.5rem);
             line-height: 0.8;
             font-weight: 800;
             margin-bottom: 2rem;
             text-transform: uppercase;
             transform: scaleX(0.6);
             transform-origin: left;
-            letter-spacing: -4px;
+            letter-spacing: -0.0385em;
             white-space: nowrap;
-            margin-left: -5px;
+            margin-left: -0.048em;
             cursor: default;
             position: relative;
             transition: color 0.3s, -webkit-text-stroke 0.3s;
@@ -480,7 +482,7 @@
 
         .section-number {
             font-family: var(--font-display);
-            font-size: 8rem;
+            font-size: clamp(3rem, 1.5rem + 5vw, 8rem);
             font-weight: 800;
             color: #1a1a1a;
             position: absolute;
@@ -1068,6 +1070,7 @@
             left: 0;
             width: 100%;
             height: 100vh;
+            height: 100dvh;
             background: var(--bg-body);
             z-index: 100;
             overflow-y: auto;
@@ -1381,7 +1384,7 @@
 
         .masonry-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
             gap: 2rem;
         }
 
@@ -1514,6 +1517,7 @@
             max-width: var(--max-width);
             margin: 0 auto;
             width: 100%;
+            text-align: center;
         }
 
         .all-projects-grid {
@@ -1521,6 +1525,7 @@
             grid-template-columns: repeat(auto-fill, minmax(min(350px, 100%), 1fr));
             gap: 3rem;
             margin-top: 4rem;
+            text-align: left;
         }
 
         .grid-project-card {
@@ -1630,6 +1635,7 @@
                 font-size: 3.5rem;
                 transform: scaleX(1);
                 white-space: normal;
+                letter-spacing: -4px;
             }
 
             .nav-vertical {
@@ -1653,10 +1659,6 @@
 
             .project-meta {
                 text-align: left;
-            }
-
-            .gallery-layout {
-                grid-template-columns: 1fr;
             }
 
             .detail-title {
@@ -1690,10 +1692,6 @@
                 cursor: auto !important;
             }
 
-            .masonry-grid {
-                grid-template-columns: 1fr;
-            }
-
             .cert-img-container {
                 max-width: 100%;
             }
@@ -1708,10 +1706,6 @@
 
             .all-projects-container {
                 padding: 4rem 2rem;
-            }
-
-            .all-projects-grid {
-                grid-template-columns: 1fr;
             }
 
             /* Desktop vertical nav is hidden above; hamburger toggle
@@ -1751,6 +1745,7 @@
             top: 0;
             right: 0;
             height: 100vh;
+            height: 100dvh;
             width: min(320px, 82vw);
             background: var(--bg-panel);
             border-left: 1px solid var(--border-color);
@@ -1759,13 +1754,16 @@
             flex-direction: column;
             gap: 1.5rem;
             transform: translateX(100%);
-            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            visibility: hidden;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0.4s;
             z-index: 550;
             overflow-y: auto;
         }
 
         .mobile-nav-menu.open {
             transform: translateX(0);
+            visibility: visible;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .mobile-nav-menu .nav-link {
@@ -1789,6 +1787,21 @@
            only tightens spacing/type further for small phones — it
            cannot affect anything above 640px, laptop included.
            ============================================================ */
+        /* ============================================================
+           TABLET TIER (768–1024px)
+           Fills the previously-unhandled gap: at 1024px the sidebar
+           already stacks and most grids auto-fit into 2 columns on
+           their own. This tier just tightens the few things that were
+           still tuned for phone (3-col grids, section padding) so an
+           iPad or a narrowed laptop window doesn't look like a phone
+           layout stretched wide.
+           ============================================================ */
+        @media (max-width: 1024px) and (min-width: 641px) {
+            .detail-meta-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
         @media (max-width: 640px) {
             section {
                 padding: 3rem 1.25rem;
@@ -2181,7 +2194,7 @@
         </button>
         <div class="all-projects-container">
             <h1 class="gallery-header-lg">Project Index</h1>
-            <p style="text-align: center; color: var(--text-secondary); margin-top: -2rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+            <p style="text-align: center; color: var(--text-secondary); margin-top: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">
                 A complete archive of engineering, research, and hobby projects.
             </p>
             <!-- Rendered by renderAllProjects() from PROJECTS data -->
@@ -2966,12 +2979,18 @@
 
         // ---------- Scroll progress bar ----------
         function initScrollProgress() {
-            window.addEventListener('scroll', () => {
+            const bar = document.getElementById('scroll-progress');
+            let ticking = false;
+            function update() {
                 const scrollTop = window.scrollY;
                 const docHeight = document.documentElement.scrollHeight - window.innerHeight;
                 const scrollPercent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-                document.getElementById('scroll-progress').style.height = `${scrollPercent}%`;
-            });
+                bar.style.height = `${scrollPercent}%`;
+                ticking = false;
+            }
+            window.addEventListener('scroll', () => {
+                if (!ticking) { requestAnimationFrame(update); ticking = true; }
+            }, { passive: true });
         }
 
         // ---------- Background particle canvas ----------
@@ -2980,10 +2999,26 @@
 
             const canvas = document.getElementById('bg-canvas');
             const ctx = canvas.getContext('2d');
-            let width, height, particles = [];
+            let width, height, particles = [], dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-            function resize() { width = canvas.width = window.innerWidth; height = canvas.height = window.innerHeight; }
-            window.addEventListener('resize', resize);
+            // Fewer particles on small/low-power screens; this whole
+            // function already bails out above when reduced-motion is set.
+            function particleCount() { return window.innerWidth < 768 ? 22 : 50; }
+
+            function resize() {
+                width = window.innerWidth;
+                height = window.innerHeight;
+                canvas.width = width * dpr;
+                canvas.height = height * dpr;
+                canvas.style.width = width + 'px';
+                canvas.style.height = height + 'px';
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+            let resizeTimer;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(() => { resize(); seedParticles(); }, 150);
+            });
             resize();
 
             class Particle {
@@ -3006,14 +3041,29 @@
                     ctx.fill();
                 }
             }
-            for (let i = 0; i < 50; i++) particles.push(new Particle());
+            function seedParticles() {
+                const n = particleCount();
+                particles = [];
+                for (let i = 0; i < n; i++) particles.push(new Particle());
+            }
+            seedParticles();
+
+            let running = true;
+            document.addEventListener('visibilitychange', () => {
+                running = !document.hidden;
+                if (running) requestAnimationFrame(animate);
+            });
 
             function animate() {
+                if (!running) return;
                 ctx.clearRect(0, 0, width, height);
                 for (let i = 0; i < particles.length; i++) {
                     particles[i].update();
                     particles[i].draw();
-                    for (let j = i; j < particles.length; j++) {
+                    // j starts at i + 1 so each pair is drawn once and a
+                    // particle is never checked against itself (previously
+                    // this ran a zero-distance stroke every frame).
+                    for (let j = i + 1; j < particles.length; j++) {
                         const dx = particles[i].x - particles[j].x;
                         const dy = particles[i].y - particles[j].y;
                         const dist = Math.sqrt(dx * dx + dy * dy);
