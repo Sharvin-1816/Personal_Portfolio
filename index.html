@@ -13,7 +13,8 @@
     <script src="https://unpkg.com/lucide@1.25.0" defer></script>
     <link rel="stylesheet" type='text/css' href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
     <script src="./env.js"></script>
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js" defer></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"
+        defer></script>
 
     <style>
         /* ============================================================
@@ -783,6 +784,16 @@
             border-left: 1px solid var(--border-color);
             padding-left: 3rem;
             margin-left: 1rem;
+        }
+
+        .timeline-progress-line {
+            position: absolute;
+            left: -1px;
+            top: 0;
+            width: 1px;
+            height: 0%;
+            background: var(--text-primary);
+            box-shadow: 0 0 8px rgba(255, 255, 255, 0.35);
         }
 
         .timeline-item {
@@ -1781,6 +1792,91 @@
         }
 
         /* ============================================================
+           PHONE BOTTOM TAB BAR
+           A distinct mobile-first nav pattern for real phone widths.
+           Tablets (769-1024px) keep the existing hamburger drawer
+           above; this only takes over at <=768px, and reuses the
+           .nav-link class so the existing smooth-scroll and
+           scroll-spy active-state JS (initSmoothNav/initReveals)
+           wires it up with zero extra JS.
+           ============================================================ */
+        .mobile-tabbar {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 600;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .mobile-tabbar-inner {
+            display: flex;
+        }
+
+        .mobile-tabbar a.nav-link {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            padding: 10px 0 calc(10px + env(safe-area-inset-bottom, 0px));
+            font-family: var(--font-body);
+            font-size: 0.62rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-secondary);
+            opacity: 1;
+            width: auto;
+            transition: color 0.3s, transform 0.2s;
+        }
+
+        .mobile-tabbar a.nav-link i {
+            width: 20px;
+            height: 20px;
+        }
+
+        .mobile-tabbar a.nav-link:hover {
+            transform: none;
+            color: var(--text-primary);
+            opacity: 1;
+        }
+
+        .mobile-tabbar a.nav-link:active {
+            transform: scale(0.92);
+        }
+
+        .mobile-tabbar a.nav-link.active {
+            color: var(--text-primary);
+        }
+
+        .mobile-tabbar a.nav-link.active::before {
+            content: none;
+        }
+
+        @media (max-width: 768px) {
+            .mobile-tabbar {
+                display: block;
+            }
+
+            .mobile-nav-toggle,
+            .mobile-nav-menu {
+                display: none !important;
+            }
+
+            body {
+                padding-bottom: 68px;
+            }
+
+            .project-card[data-mobile-featured="false"] {
+                display: none;
+            }
+        }
+
+        /* ============================================================
            PHONE-SPECIFIC TUNING
            Everything from 1024px down to 641px already shares the
            single-column tablet layout above. This second breakpoint
@@ -1856,6 +1952,7 @@
             .masonry-grid {
                 gap: 1.25rem;
             }
+
         }
     </style>
 </head>
@@ -1866,10 +1963,20 @@
     <canvas id="bg-canvas"></canvas>
 
     <!-- Mobile-only nav trigger; hidden above 1024px via CSS -->
-    <button class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Open navigation menu"
-        aria-expanded="false" aria-controls="mobile-nav-menu">
+    <button class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Open navigation menu" aria-expanded="false"
+        aria-controls="mobile-nav-menu">
         <i data-lucide="menu" id="mobile-nav-icon"></i>
     </button>
+
+    <nav class="mobile-tabbar" aria-label="Mobile section navigation">
+        <div class="mobile-tabbar-inner">
+            <a href="#intro" class="nav-link active" data-cursor="NAVIGATE"><i data-lucide="user"></i>About</a>
+            <a href="#work" class="nav-link" data-cursor="NAVIGATE"><i data-lucide="briefcase"></i>Projects</a>
+            <a href="#skills" class="nav-link" data-cursor="NAVIGATE"><i data-lucide="layers"></i>Skills</a>
+            <a href="#experience" class="nav-link" data-cursor="NAVIGATE"><i data-lucide="route"></i>Experience</a>
+            <a href="#contact" class="nav-link" data-cursor="NAVIGATE"><i data-lucide="mail"></i>Contact</a>
+        </div>
+    </nav>
 
     <nav class="mobile-nav-menu" id="mobile-nav-menu" aria-label="Mobile section navigation">
         <a href="#intro" class="nav-link active" data-cursor="NAVIGATE">About</a>
@@ -1922,11 +2029,22 @@
                     </a>
                     <a href="https://www.linkedin.com/in/sharvinjoshi/" class="social-icon-link" aria-label="LinkedIn"
                         data-cursor="CONNECT_LINKEDIN">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z">
+                            </path>
+                            <rect x="2" y="9" width="4" height="12"></rect>
+                            <circle cx="4" cy="4" r="2"></circle>
+                        </svg>
                     </a>
                     <a href="https://github.com/Sharvin-1816" class="social-icon-link" aria-label="GitHub"
                         data-cursor="VIEW_GITHUB">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path
+                                d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
+                            </path>
+                        </svg>
                     </a>
                     <a href="https://drive.google.com/file/d/1W6mh8bTFHBlNG1gVVdtrhKrofQWr6c9F/view?usp=sharing"
                         class="social-icon-link" aria-label="Resume" data-cursor="DOWNLOAD_CV">
@@ -1989,10 +2107,13 @@
                             <div class="skill-category" data-cursor="VIEW_AI">
                                 <h3 class="skill-cat-title">AI / Machine Learning</h3>
                                 <div class="skill-list">
-                                    <div class="skill-tag"><i class="devicon-tensorflow-original colored"></i> TensorFlow</div>
-                                    <div class="skill-tag"><i class="devicon-pytorch-original colored"></i> PyTorch</div>
+                                    <div class="skill-tag"><i class="devicon-tensorflow-original colored"></i>
+                                        TensorFlow</div>
+                                    <div class="skill-tag"><i class="devicon-pytorch-original colored"></i> PyTorch
+                                    </div>
                                     <div class="skill-tag"><i class="devicon-keras-plain colored"></i> Keras</div>
-                                    <div class="skill-tag"><i class="devicon-scikitlearn-plain colored"></i> Scikit-learn</div>
+                                    <div class="skill-tag"><i class="devicon-scikitlearn-plain colored"></i>
+                                        Scikit-learn</div>
                                     <div class="skill-tag"><i data-lucide="cpu"></i> PyKAN</div>
                                 </div>
                             </div>
@@ -2001,7 +2122,8 @@
                                 <div class="skill-list">
                                     <div class="skill-tag"><i class="devicon-pandas-plain colored"></i> Pandas</div>
                                     <div class="skill-tag"><i class="devicon-numpy-plain colored"></i> NumPy</div>
-                                    <div class="skill-tag"><i class="devicon-matplotlib-plain colored"></i> Matplotlib</div>
+                                    <div class="skill-tag"><i class="devicon-matplotlib-plain colored"></i> Matplotlib
+                                    </div>
                                     <div class="skill-tag"><i data-lucide="bar-chart-2"></i> Seaborn</div>
                                     <div class="skill-tag"><i data-lucide="pie-chart"></i> Plotly</div>
                                 </div>
@@ -2018,13 +2140,16 @@
                             <div class="skill-category" data-cursor="VIEW_INFRA">
                                 <h3 class="skill-cat-title">Cloud & DB</h3>
                                 <div class="skill-list">
-                                    <div class="skill-tag"><i class="devicon-amazonwebservices-plain-wordmark colored"></i> AWS</div>
+                                    <div class="skill-tag"><i
+                                            class="devicon-amazonwebservices-plain-wordmark colored"></i> AWS</div>
                                     <div class="skill-tag"><i class="devicon-docker-plain colored"></i> Docker</div>
                                     <div class="skill-tag"><i class="devicon-firebase-plain colored"></i> Firebase</div>
                                     <div class="skill-tag"><i class="devicon-mongodb-plain colored"></i> MongoDB</div>
                                     <div class="skill-tag"><i data-lucide="database"></i> Couchbase</div>
-                                    <div class="skill-tag"><i class="devicon-prometheus-original colored"></i> Prometheus</div>
-                                    <div class="skill-tag"><i class="devicon-grafana-original colored"></i> Grafana</div>
+                                    <div class="skill-tag"><i class="devicon-prometheus-original colored"></i>
+                                        Prometheus</div>
+                                    <div class="skill-tag"><i class="devicon-grafana-original colored"></i> Grafana
+                                    </div>
                                     <div class="skill-tag"><i data-lucide="layers"></i> Loki</div>
                                     <div class="skill-tag"><i class="devicon-swagger-plain colored"></i> Swagger</div>
                                     <div class="skill-tag"><i data-lucide="scroll-text"></i> Winston</div>
@@ -2053,7 +2178,9 @@
                         <span class="section-label">05 / TRAJECTORY</span>
                         <h2 class="big-statement" style="font-size: 2.5rem; margin-bottom: 4rem;">Trajectory</h2>
                         <!-- Rendered by renderTimeline() from EXPERIENCE data -->
-                        <div class="timeline-wrapper" id="timeline-wrapper"></div>
+                        <div class="timeline-wrapper" id="timeline-wrapper">
+                            <div class="timeline-progress-line" id="timeline-progress-line"></div>
+                        </div>
                     </div>
                 </section>
 
@@ -2064,7 +2191,8 @@
                         <!-- Rendered by renderHighlightGallery() from GALLERY_HIGHLIGHTS data -->
                         <div class="gallery-layout" id="gallery-highlights"></div>
                         <div class="gallery-cta reveal-up">
-                            <button class="btn-outline" data-action="open-full-gallery" data-cursor="ACCESS_ARCHIVES">View
+                            <button class="btn-outline" data-action="open-full-gallery"
+                                data-cursor="ACCESS_ARCHIVES">View
                                 Full Gallery</button>
                         </div>
                     </div>
@@ -2115,12 +2243,27 @@
                             <div class="contact-item">
                                 <h4>Socials</h4>
                                 <div style="display:flex; gap: 1rem; margin-top:0.5rem;">
-                                    <a href="https://www.linkedin.com/in/sharvinjoshi/" class="social-icon-link" aria-label="LinkedIn"
-                                        data-cursor="CONNECT_LINKEDIN">
-                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                                    <a href="https://www.linkedin.com/in/sharvinjoshi/" class="social-icon-link"
+                                        aria-label="LinkedIn" data-cursor="CONNECT_LINKEDIN">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round" aria-hidden="true">
+                                            <path
+                                                d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z">
+                                            </path>
+                                            <rect x="2" y="9" width="4" height="12"></rect>
+                                            <circle cx="4" cy="4" r="2"></circle>
+                                        </svg>
                                     </a>
-                                    <a href="https://github.com/Sharvin-1816" class="social-icon-link" aria-label="GitHub" data-cursor="VIEW_GITHUB">
-                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                                    <a href="https://github.com/Sharvin-1816" class="social-icon-link"
+                                        aria-label="GitHub" data-cursor="VIEW_GITHUB">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round" aria-hidden="true">
+                                            <path
+                                                d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
+                                            </path>
+                                        </svg>
                                     </a>
                                 </div>
                             </div>
@@ -2194,7 +2337,8 @@
         </button>
         <div class="all-projects-container">
             <h1 class="gallery-header-lg">Project Index</h1>
-            <p style="text-align: center; color: var(--text-secondary); margin-top: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+            <p
+                style="text-align: center; color: var(--text-secondary); margin-top: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">
                 A complete archive of engineering, research, and hobby projects.
             </p>
             <!-- Rendered by renderAllProjects() from PROJECTS data -->
@@ -2221,10 +2365,12 @@
             <i data-lucide="x"></i>
         </button>
         <div class="cert-modal-content">
-            <div class="cert-img-container" style="max-height: 85vh; border: none; background: transparent; box-shadow: none;">
+            <div class="cert-img-container"
+                style="max-height: 85vh; border: none; background: transparent; box-shadow: none;">
                 <img id="lightbox-img" src="" class="cert-full-img" alt="">
             </div>
-            <h2 id="lightbox-caption" class="cert-modal-title" style="font-size: 1.5rem; margin-top: 1.5rem; opacity: 0.8;">Caption</h2>
+            <h2 id="lightbox-caption" class="cert-modal-title"
+                style="font-size: 1.5rem; margin-top: 1.5rem; opacity: 0.8;">Caption</h2>
         </div>
     </div>
 
@@ -2238,11 +2384,13 @@
                 </button>
                 <h1 class="gallery-header-lg">Archives</h1>
                 <div class="category-list">
-                    <div class="category-card" data-action="filter-gallery" data-category="extracurriculars" data-cursor="EXPLORE">
+                    <div class="category-card" data-action="filter-gallery" data-category="extracurriculars"
+                        data-cursor="EXPLORE">
                         <h2>Extracurriculars</h2>
                         <p>Kung Fu, Sports & Activities</p>
                     </div>
-                    <div class="category-card" data-action="filter-gallery" data-category="projects" data-cursor="EXPLORE">
+                    <div class="category-card" data-action="filter-gallery" data-category="projects"
+                        data-cursor="EXPLORE">
                         <h2>Projects & Hackathons</h2>
                         <p>AI, Robotics & Code</p>
                     </div>
@@ -2271,7 +2419,7 @@
     <script>
         const PROJECTS = [
             {
-                id: 'remembron', featured: true, order: 1,
+                id: 'remembron', featured: true, mobileFeatured: false, order: 1,
                 title: 'Remembron App', year: 'DevsHouse 2024', role: 'Facial Classification and GeoFencing',
                 tech: 'TensorFlow / Firebase', techFull: 'TensorFlow, Firebase, Android',
                 img: './REM.png',
@@ -2533,7 +2681,7 @@
             const el = document.getElementById('project-list');
             const featured = PROJECTS.filter(p => p.featured).sort((a, b) => a.order - b.order);
             el.innerHTML = featured.map(p => `
-                <div class="project-card reveal-up" data-action="open-project" data-id="${p.id}" data-cursor="INITIATE_CASE_STUDY" tabindex="0" role="button" aria-label="View case study: ${esc(p.title)}">
+                <div class="project-card reveal-up" data-action="open-project" data-id="${p.id}" data-mobile-featured="${p.mobileFeatured === false ? 'false' : 'true'}" data-cursor="INITIATE_CASE_STUDY" tabindex="0" role="button" aria-label="View case study: ${esc(p.title)}">
                     <div class="project-card-inner">
                         <div class="project-image-wrapper">
                             <img src="${p.img}" alt="${esc(p.title)}" loading="lazy">
@@ -2582,7 +2730,7 @@
 
         function renderTimeline() {
             const el = document.getElementById('timeline-wrapper');
-            el.innerHTML = EXPERIENCE.map(e => `
+            el.innerHTML = '<div class="timeline-progress-line" id="timeline-progress-line"></div>' + EXPERIENCE.map(e => `
                 <div class="timeline-item reveal-up" data-action="open-experience" data-id="${e.id}" data-cursor="VIEW_EXPERIENCE" tabindex="0" role="button" aria-label="View experience: ${esc(e.role)} at ${esc(e.org)}">
                     <div class="timeline-header">
                         <div>
@@ -2706,6 +2854,7 @@
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             renderAll();
+            initTimelineProgress();
             initCustomCursor();
             initMagneticButtons();
             initSmoothNav();
@@ -2801,17 +2950,31 @@
             openOverlay('all-projects-view');
         }
 
+        let savedScrollY = 0;
+
         function openOverlay(id) {
+            // Only remember the page's scroll position the first time we
+            // go into an overlay — if one overlay opens another on top
+            // (e.g. a project card inside Project Index), we don't want
+            // the nested open to overwrite it.
+            if (!document.querySelector('.overlay-view.active')) {
+                savedScrollY = window.scrollY;
+            }
             document.getElementById(id).classList.add('active');
+            document.getElementById(id).scrollTop = 0;
             document.getElementById('main-wrapper').style.opacity = '0';
-            window.scrollTo(0, 0);
             document.body.style.overflow = 'hidden';
         }
 
         function closeOverlay(id) {
             document.getElementById(id).classList.remove('active');
-            document.getElementById('main-wrapper').style.opacity = '1';
-            document.body.style.overflow = 'auto';
+            // Only restore the background page once every overlay is
+            // closed, not when closing a nested one back to its parent.
+            if (!document.querySelector('.overlay-view.active')) {
+                document.getElementById('main-wrapper').style.opacity = '1';
+                document.body.style.overflow = 'auto';
+                window.scrollTo(0, savedScrollY);
+            }
         }
 
         function filterGallery(category) {
@@ -3103,6 +3266,24 @@
             sections.forEach(section => observer.observe(section));
             // Observe reveal-up elements including ones just rendered by the data layer
             document.querySelectorAll('.reveal-up').forEach(el => observer.observe(el));
+        }
+
+        // ---------- Timeline scroll-progress line ----------
+        function initTimelineProgress() {
+            const wrap = document.getElementById('timeline-wrapper');
+            const line = document.getElementById('timeline-progress-line');
+            if (!wrap || !line) return;
+            let ticking = false;
+            function update() {
+                const rect = wrap.getBoundingClientRect();
+                const vh = window.innerHeight;
+                let progress = (vh * 0.85 - rect.top) / rect.height;
+                progress = Math.max(0, Math.min(1, progress));
+                line.style.height = (progress * 100) + '%';
+                ticking = false;
+            }
+            window.addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(update); ticking = true; } }, { passive: true });
+            update();
         }
     </script>
 </body>
