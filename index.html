@@ -160,7 +160,7 @@
             position: fixed;
             top: 0;
             left: 0;
-            z-index: 9999;
+            z-index: 999999 !important;
             pointer-events: none;
             mix-blend-mode: difference;
             display: none;
@@ -779,6 +779,136 @@
             opacity: 1;
         }
 
+        /* ============================================================
+           PUBLICATIONS SECTION & CERT BUTTON
+           ============================================================ */
+        .pub-card {
+            border: 1px solid var(--border-color);
+            padding: 2.5rem;
+            background: rgba(255, 255, 255, 0.015);
+            backdrop-filter: blur(12px);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .pub-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.04), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .pub-card:hover::before {
+            left: 100%;
+        }
+
+        .pub-card:hover {
+            border-color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.03);
+            transform: translateY(-4px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .pub-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .pub-badge-under-review {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.4rem 0.9rem;
+            font-size: 0.7rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 9999px;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .pub-title {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            font-weight: 700;
+            line-height: 1.4;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .pub-authors {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            letter-spacing: 0.5px;
+        }
+
+        .pub-authors strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .pub-abstract {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.75);
+            margin: 0.25rem 0;
+        }
+
+        .pub-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+
+        .pub-tag {
+            font-size: 0.75rem;
+            padding: 0.3rem 0.8rem;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--text-secondary);
+            border-radius: 4px;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-cert-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            font-family: var(--font-body);
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-cert-link:hover {
+            background: var(--text-primary);
+            color: var(--bg-body);
+            border-color: var(--text-primary);
+            transform: translateY(-2px);
+        }
+
         .timeline-wrapper {
             position: relative;
             border-left: 1px solid var(--border-color);
@@ -831,29 +961,45 @@
         .timeline-header {
             display: flex;
             justify-content: space-between;
-            align-items: baseline;
+            align-items: flex-start;
+            gap: 1.5rem;
             margin-bottom: 0.75rem;
+        }
+
+        .role-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+            flex: 1;
+            min-width: 0;
         }
 
         .role-title {
             font-family: var(--font-display);
             font-size: 1.4rem;
             font-weight: 700;
+            line-height: 1.3;
+            color: var(--text-primary);
         }
 
         .role-org {
             color: var(--text-secondary);
-            font-size: 1rem;
-            margin-left: 0.5rem;
+            font-size: 0.95rem;
+            line-height: 1.4;
+            display: block;
         }
 
         .role-date {
             font-family: var(--font-body);
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             color: var(--text-secondary);
             text-transform: uppercase;
             letter-spacing: 1px;
             text-align: right;
+            white-space: nowrap;
+            flex-shrink: 0;
+            align-self: flex-start;
+            padding-top: 0.2rem;
         }
 
         .role-desc {
@@ -1083,7 +1229,7 @@
             height: 100vh;
             height: 100dvh;
             background: var(--bg-body);
-            z-index: 100;
+            z-index: 2000;
             overflow-y: auto;
             transform: translateY(100%);
             transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
@@ -1099,7 +1245,7 @@
             position: fixed;
             top: 2rem;
             right: 2rem;
-            z-index: 101;
+            z-index: 2005;
             padding: 1rem;
             border: 1px solid rgba(255, 255, 255, 0.2);
             border-radius: 50%;
@@ -1874,6 +2020,72 @@
             .project-card[data-mobile-featured="false"] {
                 display: none;
             }
+
+            .timeline-wrapper {
+                padding-left: 1.75rem;
+                margin-left: 0.25rem;
+            }
+
+            .timeline-item::before {
+                left: -1.75rem;
+            }
+
+            .timeline-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+
+            .role-date {
+                text-align: left;
+                align-self: flex-start;
+                font-size: 0.75rem;
+                letter-spacing: 1px;
+                padding: 0.25rem 0.65rem;
+                background: rgba(255, 255, 255, 0.04);
+                border: 1px solid var(--border-color);
+                border-radius: 4px;
+                margin-top: 0.25rem;
+                white-space: nowrap;
+            }
+
+            .role-title {
+                font-size: 1.25rem;
+            }
+
+            .role-org {
+                font-size: 0.9rem;
+            }
+
+            .close-btn {
+                top: 1rem;
+                right: 1rem;
+                width: 44px;
+                height: 44px;
+                padding: 0.5rem;
+            }
+
+            .exp-modal-content,
+            .detail-modal-content,
+            .all-projects-container,
+            .full-gallery-content,
+            .cert-modal-content {
+                padding: 4.5rem 1.25rem 7rem 1.25rem;
+            }
+
+            .cert-img-container {
+                max-width: 95%;
+                max-height: 60vh;
+                padding: 0.5rem;
+            }
+
+            .cert-modal-title,
+            #lightbox-caption {
+                font-size: 1.1rem;
+                margin-top: 1rem;
+                text-align: center;
+                word-break: break-word;
+            }
         }
 
         /* ============================================================
@@ -1983,7 +2195,8 @@
         <a href="#work" class="nav-link" data-cursor="NAVIGATE">Selected Projects</a>
         <a href="#skills" class="nav-link" data-cursor="NAVIGATE">Skills</a>
         <a href="#certifications" class="nav-link" data-cursor="NAVIGATE">Certifications</a>
-        <a href="#experience" class="nav-link" data-cursor="NAVIGATE">Trajectory</a>
+        <a href="#publications" class="nav-link" data-cursor="NAVIGATE">Publications</a>
+        <a href="#experience" class="nav-link" data-cursor="NAVIGATE">Experience</a>
         <a href="#gallery" class="nav-link" data-cursor="NAVIGATE">Life & Lab</a>
         <a href="#contact" class="nav-link" data-cursor="NAVIGATE">Contact</a>
     </nav>
@@ -2017,7 +2230,8 @@
                     <a href="#work" class="nav-link" data-cursor="NAVIGATE">Selected Projects</a>
                     <a href="#skills" class="nav-link" data-cursor="NAVIGATE">Skills</a>
                     <a href="#certifications" class="nav-link" data-cursor="NAVIGATE">Certifications</a>
-                    <a href="#experience" class="nav-link" data-cursor="NAVIGATE">Trajectory</a>
+                    <a href="#publications" class="nav-link" data-cursor="NAVIGATE">Publications</a>
+                    <a href="#experience" class="nav-link" data-cursor="NAVIGATE">Experience</a>
                     <a href="#gallery" class="nav-link" data-cursor="NAVIGATE">Life & Lab</a>
                     <a href="#contact" class="nav-link" data-cursor="NAVIGATE">Contact</a>
                 </nav>
@@ -2046,8 +2260,9 @@
                             </path>
                         </svg>
                     </a>
-                    <a href="https://drive.google.com/file/d/1W6mh8bTFHBlNG1gVVdtrhKrofQWr6c9F/view?usp=sharing"
-                        class="social-icon-link" aria-label="Resume" data-cursor="DOWNLOAD_CV">
+                    <a href="https://drive.google.com/file/d/1GuIy9LqQKbix7ejEta0MugQwwpLHIIny/view?usp=sharing"
+                        target="_blank" rel="noopener" class="social-icon-link" aria-label="Resume"
+                        data-cursor="DOWNLOAD_CV">
                         <i data-lucide="file-text"></i>
                     </a>
                 </div>
@@ -2172,11 +2387,51 @@
                     </div>
                 </section>
 
-                <section id="experience">
+                <section id="publications">
                     <div class="section-number">05</div>
+                    <div class="section-content reveal-up">
+                        <span class="section-label">05 / PUBLICATIONS</span>
+                        <h2 class="big-statement" style="font-size: 2.5rem; margin-bottom: 3rem;">Publications</h2>
+                        <div class="pub-card reveal-up">
+                            <div class="pub-header">
+                                <div>
+                                    <div class="pub-badge-under-review"><i data-lucide="clock"></i> Under Review</div>
+                                    <h3 class="pub-title">Symbolic Deception Detection via Kolmogorov–Arnold Networks:
+                                        Hierarchical and Contrastive Architectures for Interpretable Behavioral Analysis
+                                    </h3>
+                                    <div class="pub-authors"><strong>Sharvin Joshi</strong>, Ishaan Sawant and Sandosh
+                                        S.</div>
+                                </div>
+                            </div>
+                            <h4 class="pub-subtitle"
+                                style="font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; color: var(--text-primary); margin-top: 0.5rem; margin-bottom: 0.5rem;">
+                                Symbolic Deception Detection using KANs</h4>
+                            <p class="pub-abstract">
+                                A novel interpretable AI framework for detecting deceptive behavior using
+                                Kolmogorov–Arnold Networks (KANs). The study introduces Flat, Hierarchical, and
+                                Contrastive KAN architectures that learn symbolic decision rules from 41 annotated
+                                behavioral cues, providing transparent insights into how gaze, head movement, facial,
+                                lip, and speech behaviors contribute to deception detection. The proposed ensemble
+                                achieves 58.8% accuracy while retaining interpretable, practitioner-auditable decision
+                                rules.
+                            </p>
+                            <div class="pub-tags">
+                                <span class="pub-tag">Kolmogorov–Arnold Networks (KAN)</span>
+                                <span class="pub-tag">Deception Detection</span>
+                                <span class="pub-tag">Contrastive Learning</span>
+                                <span class="pub-tag">Hierarchical Architectures</span>
+                                <span class="pub-tag">Interpretable AI</span>
+                                <span class="pub-tag">Behavioral Analysis</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="experience">
+                    <div class="section-number">06</div>
                     <div class="section-content">
-                        <span class="section-label">05 / TRAJECTORY</span>
-                        <h2 class="big-statement" style="font-size: 2.5rem; margin-bottom: 4rem;">Trajectory</h2>
+                        <span class="section-label">06 / EXPERIENCE</span>
+                        <h2 class="big-statement" style="font-size: 2.5rem; margin-bottom: 4rem;">Experience</h2>
                         <!-- Rendered by renderTimeline() from EXPERIENCE data -->
                         <div class="timeline-wrapper" id="timeline-wrapper">
                             <div class="timeline-progress-line" id="timeline-progress-line"></div>
@@ -2185,9 +2440,9 @@
                 </section>
 
                 <section id="gallery">
-                    <div class="section-number">06</div>
+                    <div class="section-number">07</div>
                     <div class="section-content">
-                        <span class="section-label">06 / LIFE & LAB</span>
+                        <span class="section-label">07 / LIFE & LAB</span>
                         <!-- Rendered by renderHighlightGallery() from GALLERY_HIGHLIGHTS data -->
                         <div class="gallery-layout" id="gallery-highlights"></div>
                         <div class="gallery-cta reveal-up">
@@ -2199,8 +2454,9 @@
                 </section>
 
                 <section id="contact">
+                    <div class="section-number">08</div>
                     <div class="section-content reveal-up">
-                        <span class="section-label">07 / CONTACT</span>
+                        <span class="section-label">08 / CONTACT</span>
                         <div class="contact-header">
                             <h2 class="contact-title">Let's Build<br>The Future.</h2>
                             <p style="color: var(--text-secondary); max-width: 400px;">
@@ -2276,7 +2532,7 @@
     </div>
 
     <!-- PROJECT DETAIL MODAL -->
-    <div id="project-detail" class="overlay-view" style="z-index: 150;">
+    <div id="project-detail" class="overlay-view">
         <button class="close-btn" data-action="close-overlay" data-target="project-detail" data-cursor="CLOSE">
             <i data-lucide="x"></i>
         </button>
@@ -2326,6 +2582,7 @@
                 <h3 style="font-family: var(--font-display); font-size: 1.5rem; margin-bottom: 2rem;">Key
                     Responsibilities & Achievements</h3>
                 <ul id="exp-tasks" class="exp-tasks-list"></ul>
+                <div id="exp-cert-container" style="margin-top: 2rem;"></div>
             </div>
         </div>
     </div>
@@ -2448,7 +2705,7 @@
                 id: 'medscope', featured: true, order: 3,
                 title: 'MedScope-3D', year: 'DevsHouse 2025', role: 'Model Development',
                 tech: 'Transformers / 3D Gen', techFull: 'Visual Geometry Grounded Transformer (VGGT)',
-                img: 'https://images.unsplash.com/photo-1576086213369-97a306d36557?q=80&w=1600&auto=format&fit=crop',
+                img: './Projects/Medscope_3d.jfif',
                 shortDesc: 'Generating 3D point clouds from 2D medical imaging data.',
                 desc: 'MedScope 3D is a medical imaging system designed to reconstruct an interactive 3D representation of an organ from a single partial 2D view captured during surgery. In minimally invasive procedures, surgeons often have access to only a limited field of view, restricting spatial understanding of surrounding anatomical structures. This project addresses that limitation by generating a geometrically consistent 3D model from partial visual input, allowing practitioners to virtually explore the occluded regions in an interactive environment.',
                 points: [
@@ -2495,7 +2752,7 @@
                 id: 'security', featured: false, order: 6,
                 title: 'Advanced Security System', year: 'Nov 2024 – Apr 2025', role: 'Scene Understanding & Object Detection',
                 tech: 'RT-DETR / YOLOv8 / LLaVA', techFull: 'RT-DETR, YOLOv8, LLaVA',
-                img: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1200&auto=format&fit=crop',
+                img: './Projects/Advanced_security.jfif',
                 shortDesc: 'Real-time surveillance threat detection and behavior analysis.',
                 desc: 'The Advanced Security System is an AI-driven surveillance and threat-response platform developed by the Data Science team of Google Developer Groups (GDG) VIT Chennai for Heliverse. The system performs real-time detection of illegal or hazardous activities, analyzes potentially dangerous human behavior, and triggers automated recovery or response actions when threats are identified.',
                 points: [
@@ -2511,7 +2768,7 @@
                 id: 'rascade', featured: false, order: 7,
                 title: 'Rascade Website', year: '2024', role: '3D Web Developer',
                 tech: 'Blender / 3D Web', techFull: 'Blender, 3D Web, Interactive UI',
-                img: 'https://images.unsplash.com/photo-1633356122544-f134324a6cee?q=80&w=1200&auto=format&fit=crop',
+                img: './Projects/RASCADE.jpg',
                 shortDesc: 'Interactive 3D web experience built for IEEE RAS.',
                 desc: 'Interactive website built for \'Rascade\', the flagship hackathon of IEEE Robotics and Automation Society. The platform incorporated immersive 3D elements to visually represent different hackathon tracks, enhancing engagement and reinforcing thematic storytelling through responsive web integration.',
                 points: [
@@ -2526,7 +2783,7 @@
                 id: 'legal', featured: false, order: 8,
                 title: 'Legal Lookup', year: 'Aug 2024 – Sept 2024', role: 'Meta Data Extraction',
                 tech: 'RoBERTa / NLP', techFull: 'RoBERTa, NLP, QA Models',
-                img: 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=1200&auto=format&fit=crop',
+                img: './Projects/Screenshot 2026-08-21 161834.png',
                 shortDesc: 'Automated metadata extraction from legal case documents.',
                 desc: 'AI-driven legal document analysis system developed as part of Smart India Hackathon 2024.',
                 points: [
@@ -2541,7 +2798,7 @@
                 id: 'derivative', featured: false, order: 9,
                 title: 'Derivative Drop', year: '2024', role: 'Game Developer',
                 tech: 'JavaScript / Game Logic', techFull: 'JavaScript, Game Logic, Mathematical Modeling',
-                img: 'https://images.unsplash.com/photo-1509228468518-180dd4864904?q=80&w=1200&auto=format&fit=crop',
+                img: './Projects/DEVSHOUSE_2024_2.jpg',
                 shortDesc: 'Interactive calculus-based challenge built for a math hackathon.',
                 desc: 'Derivative Drop is an interactive calculus-based arcade game developed for a mathematics hackathon. Players must solve integral and differential equations embedded within falling asteroids before they reach Earth, blending mathematical rigor with real-time gameplay mechanics.',
                 points: [
@@ -2556,8 +2813,13 @@
 
         const EXPERIENCE = [
             {
-                id: 'ltimindtree', role: 'Intern', org: 'LTIMindtree – Cloud Infrastructure Services (Cognitive Infra Services Unit)', date: 'Present',
+                id: 'ltimindtree', role: 'Cloud and Infra Intern', org: 'LTIMindtree – Cloud Infrastructure Services (Cognitive Infra Services Unit)', date: 'May \'26 - Jul \'26',
                 summary: 'Designed an AI-powered SRE monitoring agent for cognitive infrastructure observability, combining anomaly detection, LLM-driven root-cause analysis, and a dual-trigger pipeline that cut alert noise by up to 86%.',
+                cert: {
+                    url: 'https://drive.google.com/file/d/1PwDLbRNEzAYQ0xbB_ItvA1tyWCUO2hy-/view?usp=sharing',
+                    img: './Smartbridge.jpg',
+                    title: 'LTIMindtree Internship Certificate'
+                },
                 tasks: [
                     'Designed and developed an AI-powered SRE monitoring agent for cognitive infrastructure observability, combining real-time anomaly detection with LLM-driven root-cause analysis, failure prediction, and blast-radius estimation across a microservice architecture.',
                     'Built the full observability stack using Prometheus, Grafana, and Loki for metrics and log aggregation.',
@@ -2577,7 +2839,7 @@
                 ]
             },
             {
-                id: 'technocrats', role: 'AstroBiology Lead', org: 'Technocrats Robotics', date: 'Aug \'25 - Present',
+                id: 'technocrats', role: 'AstroBiology Lead', org: 'Technocrats Robotics', date: 'Aug \'25 - May \'26',
                 summary: 'Leading science and autonomy research for International Rover Challenge 2025. Previously a core Rover Programming Member.',
                 tasks: [
                     'Initially served as a Programming Department Member, contributing to autonomous navigation and obstacle avoidance for Rover Abhimanyu (IRC 2024).',
@@ -2609,7 +2871,7 @@
                 ]
             },
             {
-                id: 'mla', role: 'Management Member', org: 'Marathi Literary Association (MLA-Swarajya)', date: 'AUG \'23 – NOV \'23',
+                id: 'mla', role: 'Management Member', org: 'Marathi Literary Association (MLA-Swarajya)', date: 'AUG \'23 - NOV \'23',
                 summary: 'Managed large-scale cultural events including Ganesh Chaturthi and Gudi Padwa, focusing on crowd coordination, marketing, and structured workflow planning.',
                 tasks: [
                     'Managed on-ground crowd coordination and logistics during large-scale cultural events.',
@@ -2684,7 +2946,7 @@
                 <div class="project-card reveal-up" data-action="open-project" data-id="${p.id}" data-mobile-featured="${p.mobileFeatured === false ? 'false' : 'true'}" data-cursor="INITIATE_CASE_STUDY" tabindex="0" role="button" aria-label="View case study: ${esc(p.title)}">
                     <div class="project-card-inner">
                         <div class="project-image-wrapper">
-                            <img src="${p.img}" alt="${esc(p.title)}" loading="lazy">
+                            <img src="${p.img}" alt="${esc(p.title)}" loading="lazy" onerror="this.onerror=null; this.src='./Projects/MISMATCH.png';">
                             <div class="project-overlay"><span class="view-btn">View Case Study</span></div>
                         </div>
                         <div class="project-header">
@@ -2705,7 +2967,7 @@
             const all = [...PROJECTS].sort((a, b) => a.order - b.order);
             el.innerHTML = all.map(p => `
                 <div class="grid-project-card" data-action="open-project" data-id="${p.id}" data-cursor="VIEW_CASE" tabindex="0" role="button" aria-label="View case study: ${esc(p.title)}">
-                    <img src="${p.img}" class="grid-project-img" alt="${esc(p.title)}" loading="lazy">
+                    <img src="${p.img}" class="grid-project-img" alt="${esc(p.title)}" loading="lazy" onerror="this.onerror=null; this.src='./Projects/MISMATCH.png';">
                     <div class="grid-project-info">
                         <h3 class="grid-project-title">${esc(p.title)}</h3>
                         <span class="grid-project-tags">${esc(p.tags)}</span>
@@ -2733,7 +2995,7 @@
             el.innerHTML = '<div class="timeline-progress-line" id="timeline-progress-line"></div>' + EXPERIENCE.map(e => `
                 <div class="timeline-item reveal-up" data-action="open-experience" data-id="${e.id}" data-cursor="VIEW_EXPERIENCE" tabindex="0" role="button" aria-label="View experience: ${esc(e.role)} at ${esc(e.org)}">
                     <div class="timeline-header">
-                        <div>
+                        <div class="role-info">
                             <h3 class="role-title">${esc(e.role)}</h3>
                             <span class="role-org">${esc(e.org)}</span>
                         </div>
@@ -2742,6 +3004,7 @@
                     <p class="role-desc">${esc(e.summary)}</p>
                 </div>
             `).join('');
+            if (window.lucide) lucide.createIcons();
         }
 
         function renderHighlightGallery() {
@@ -2931,6 +3194,23 @@
                 li.textContent = task;
                 list.appendChild(li);
             });
+
+            const certContainer = document.getElementById('exp-cert-container');
+            if (certContainer) {
+                if (data.cert) {
+                    const targetUrl = data.cert.url || data.cert.img;
+                    const isExternal = targetUrl.startsWith('http');
+                    certContainer.innerHTML = `
+                        <a href="${targetUrl}" ${isExternal ? 'target="_blank" rel="noopener"' : ''} class="btn-github" data-cursor="VIEW_CERT">
+                            <i data-lucide="award"></i> View Certificate
+                        </a>
+                    `;
+                    if (window.lucide) lucide.createIcons();
+                } else {
+                    certContainer.innerHTML = '';
+                }
+            }
+
             openOverlay('experience-detail');
         }
 
